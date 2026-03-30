@@ -8,14 +8,15 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::table('products', function (Blueprint $table) {
-            $table->fullText('title');
+            // FULLTEXT не поддерживается на Railway MySQL
+            // $table->fullText('title');
         });
     }
 
     public function down(): void
     {
         Schema::table('products', function (Blueprint $table) {
-            $table->dropFullText(['title']);
+            // $table->dropFullText(['title']);
         });
     }
 };
